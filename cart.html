@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Foodow</title>
+  <meta name="description" content="Review your cart and proceed to checkout." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--primary:#FF4500;--primary-2:#FF6B35;--gold:#FFD700;--bg:#0d0d0d;--bg2:#141414;--card:#1a1a1a;--border:rgba(255,255,255,0.08);--text:#f0f0f0;--muted:#888}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,13,13,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--text);text-decoration:none}
+    .logo-o{color:var(--primary)}.logo-w{color:var(--gold)}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+    .nav-link:hover{color:var(--text)}
+
+    .cart-page{padding:110px 40px 60px;max-width:1200px;margin:0 auto}
+    .cart-page-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;margin-bottom:8px}
+    .cart-page-sub{color:var(--muted);margin-bottom:40px;font-size:0.95rem}
+    .cart-layout{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
+
+    /* ITEMS */
+    .cart-items-panel{background:var(--card);border-radius:24px;border:1px solid var(--border);overflow:hidden}
+    .cart-panel-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .cart-panel-header h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+    .clear-cart-btn{background:none;border:1px solid rgba(255,69,0,0.3);color:var(--primary);padding:7px 14px;border-radius:50px;cursor:pointer;font-size:0.82rem;transition:all 0.3s}
+    .clear-cart-btn:hover{background:rgba(255,69,0,0.1)}
+
+    .cart-item-row{display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;padding:20px 28px;border-bottom:1px solid var(--border);transition:background 0.2s}
+    .cart-item-row:last-child{border-bottom:none}
+    .cart-item-row:hover{background:rgba(255,255,255,0.02)}
+    .ci-img{width:80px;height:80px;border-radius:14px;object-fit:cover}
+    .ci-info h4{font-family:'Syne',sans-serif;font-size:0.98rem;font-weight:700;margin-bottom:4px}
+    .ci-info .ci-cat{font-size:0.78rem;color:var(--primary);font-weight:600;text-transform:capitalize;margin-bottom:6px}
+    .ci-info .ci-price-each{font-size:0.82rem;color:var(--muted)}
+    .ci-controls{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .ci-qty-row{display:flex;align-items:center;gap:10px}
+    .qty-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+    .qty-btn:hover{border-color:var(--primary);color:var(--primary)}
+    .qty-num{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;min-width:20px;text-align:center}
+    .ci-subtotal{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--primary)}
+    .ci-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.85rem;transition:color 0.2s}
+    .ci-remove:hover{color:#ff4444}
+
+    /* EMPTY CART */
+    .empty-cart{text-align:center;padding:70px 30px}
+    .empty-cart .ec-icon{font-size:4rem;display:block;margin-bottom:16px}
+    .empty-cart h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:8px}
+    .empty-cart p{color:var(--muted);margin-bottom:24px}
+    .btn-explore{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:white;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;transition:all 0.3s}
+    .btn-explore:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,69,0,0.35)}
+
+    /* SUMMARY */
+    .cart-summary-panel{background:var(--card);border-radius:24px;border:1px solid var(--border);padding:28px;position:sticky;top:90px}
+    .summary-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:24px}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+    .summary-row:last-of-type{border-bottom:none}
+    .summary-row .label{color:var(--muted)}
+    .summary-row .val{font-weight:600}
+    .summary-total-row{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;margin-top:8px}
+    .summary-total-row .total-label{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem}
+    .summary-total-row .total-val{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--primary)}
+    .promo-input-wrap{display:flex;gap:8px;margin:20px 0}
+    .promo-input{flex:1;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;transition:all 0.3s}
+    .promo-input:focus{border-color:var(--primary)}
+    .promo-apply{padding:12px 18px;border-radius:12px;border:none;background:rgba(255,69,0,0.15);border:1px solid rgba(255,69,0,0.3);color:var(--primary);cursor:pointer;font-weight:700;font-size:0.85rem;transition:all 0.3s;white-space:nowrap}
+    .promo-apply:hover{background:var(--primary);color:white}
+    .promo-msg{font-size:0.82rem;margin-bottom:10px;display:none}
+    .promo-msg.ok{color:#00c864}.promo-msg.err{color:#ff6b35}
+    .btn-checkout{width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:white;font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.3px;box-shadow:0 6px 20px rgba(255,69,0,0.3)}
+    .btn-checkout:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,69,0,0.4)}
+    .btn-checkout:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+    .secure-badges{display:flex;justify-content:center;gap:16px;margin-top:16px}
+    .secure-badge{font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+    .secure-badge i{color:var(--primary)}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);color:var(--text);padding:14px 24px;border-radius:50px;font-size:0.92rem;border:1px solid var(--border);z-index:9999;opacity:0;transition:all 0.4s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:900px){.cart-layout{grid-template-columns:1fr}.cart-summary-panel{position:static}}
+    @media(max-width:600px){.navbar{padding:14px 20px}.cart-page{padding:90px 16px 40px}.cart-item-row{grid-template-columns:65px 1fr;gap:12px}.ci-controls{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Food<span class="logo-o">o</span><span class="logo-w">w</span></a>
+    <div class="nav-right">
+      <a href="menu.html" class="nav-link"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+  </nav>
+
+  <div class="cart-page">
+    <h1 class="cart-page-title">Your Cart 🛒</h1>
+    <p class="cart-page-sub" id="cartSubtitle">Loading...</p>
+    <div class="cart-layout">
+      <div class="cart-items-panel" id="cartItemsPanel">
+        <div class="cart-panel-header">
+          <h3>Order Items</h3>
+          <button class="clear-cart-btn" onclick="clearCart()">Clear All</button>
+        </div>
+        <div id="cartItemsList"></div>
+      </div>
+      <div class="cart-summary-panel">
+        <p class="summary-title">Order Summary</p>
+        <div class="summary-row"><span class="label">Subtotal</span><span class="val" id="sumSubtotal">₹0</span></div>
+        <div class="summary-row"><span class="label">Delivery (choose at checkout)</span><span class="val">—</span></div>
+        <div class="summary-row" id="discountRow" style="display:none"><span class="label" style="color:#00c864">Promo Discount</span><span class="val" style="color:#00c864" id="discountVal">-₹0</span></div>
+        <div class="summary-total-row"><span class="total-label">Total</span><span class="total-val" id="sumTotal">₹0</span></div>
+        <div class="promo-input-wrap">
+          <input class="promo-input" id="promoInput" type="text" placeholder="Promo code (FOODOW40)" />
+          <button class="promo-apply" onclick="applyPromo()">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg"></p>
+        <button class="btn-checkout" id="checkoutBtn" onclick="goCheckout()">
+          Proceed to Payment <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="secure-badges">
+          <span class="secure-badge"><i class="fas fa-lock"></i> Secure</span>
+          <span class="secure-badge"><i class="fas fa-shield-alt"></i> Safe</span>
+          <span class="secure-badge"><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('foodow_cart') || '[]');
+    let discount = 0;
+    let promoApplied = false;
+
+    function saveCart() { localStorage.setItem('foodow_cart', JSON.stringify(cart)); }
+
+    function calcSubtotal() { return cart.reduce((s,c) => s + c.price * c.qty, 0); }
+
+    function render() {
+      const list = document.getElementById('cartItemsList');
+      const subtitle = document.getElementById('cartSubtitle');
+      const checkBtn = document.getElementById('checkoutBtn');
+      if (cart.length === 0) {
+        subtitle.textContent = 'Your cart is empty';
+        checkBtn.disabled = true;
+        list.innerHTML = `
+          <div class="empty-cart">
+            <span class="ec-icon">🛒</span>
+            <h3>Nothing here yet!</h3>
+            <p>Explore our menu and add the dishes you love.</p>
+            <a href="menu.html" class="btn-explore"><i class="fas fa-utensils"></i> Browse Menu</a>
+          </div>`;
+        updateTotals();
+        return;
+      }
+      const totalItems = cart.reduce((s,c) => s + c.qty, 0);
+      subtitle.textContent = `${totalItems} item${totalItems > 1 ? 's' : ''} in your order`;
+      checkBtn.disabled = false;
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <img class="ci-img" src="${item.img}" alt="${item.name}" />
+          <div class="ci-info">
+            <h4>${item.name}</h4>
+            <div class="ci-cat">${item.cat || 'food'}</div>
+            <div class="ci-price-each">₹${item.price} each</div>
+          </div>
+          <div class="ci-controls">
+            <div class="ci-qty-row">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+            <span class="ci-subtotal">₹${item.price * item.qty}</span>
+            <button class="ci-remove" onclick="removeItem(${item.id})" title="Remove"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+      updateTotals();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart(); render();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveCart(); render();
+      showToast('Item removed from cart');
+    }
+
+    function clearCart() {
+      if (!confirm('Clear all items from cart?')) return;
+      cart = []; saveCart(); render();
+    }
+
+    function updateTotals() {
+      const sub = calcSubtotal();
+      discount = promoApplied ? Math.round(sub * 0.40) : 0;
+      const total = sub - discount;
+      document.getElementById('sumSubtotal').textContent = `₹${sub}`;
+      document.getElementById('sumTotal').textContent = `₹${total}`;
+      const discRow = document.getElementById('discountRow');
+      discRow.style.display = discount > 0 ? 'flex' : 'none';
+      document.getElementById('discountVal').textContent = `-₹${discount}`;
+      localStorage.setItem('foodow_order_total', total);
+      localStorage.setItem('foodow_discount', discount);
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      if (code === 'FOODOW40') {
+        promoApplied = true;
+        msg.textContent = '✅ 40% discount applied!';
+        msg.className = 'promo-msg ok';
+        msg.style.display = 'block';
+        updateTotals();
+        showToast('🎉 Promo code applied! 40% off');
+      } else {
+        msg.textContent = '❌ Invalid promo code.';
+        msg.className = 'promo-msg err';
+        msg.style.display = 'block';
+      }
+    }
+
+    function goCheckout() {
+      if (cart.length === 0) return;
+      window.location.href = 'payment.html';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    render();
+  </script>
+</body>
+</html>

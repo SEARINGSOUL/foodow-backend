@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodow — Food That Goes Wow!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <span class="loader-logo">Food<span class="wow-letter">o</span><span class="wow-w">w</span></span>
+      <p class="loader-tagline">Preparing something delicious...</p>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        Food<span class="logo-o">o</span><span class="logo-w">w</span>
+        <span class="wow-badge">WOW!</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="chef.html">Chefs</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-cart" id="cartBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="login.html" class="btn-order" id="navAuthBtn" style="text-decoration:none">Login</a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">🔥 #1 Food Delivery App 2025</div>
+        <h1 class="hero-title">
+          Food That<br />
+          Makes You Say<br />
+          <span class="hero-wow">WO<span class="hero-w-spin">W</span>!</span>
+        </h1>
+        <p class="hero-desc">From cozy kitchens to your doorstep — fresh, fast, and absolutely incredible. Experience food delivery that leaves you speechless.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">
+            <span>Explore Menu</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#how" class="btn-ghost">
+            <i class="fas fa-play-circle"></i>
+            <span>How It Works</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num" data-target="50000">0</span><span class="stat-label">Happy Customers</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num" data-target="300">0</span><span class="stat-label">Menu Items</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">% Satisfaction</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-plate-wrap">
+          <div class="plate-glow"></div>
+          <div class="hero-plate">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Delicious Burger" class="hero-food-img" />
+          </div>
+          <div class="floating-card card-1">
+            <i class="fas fa-star"></i> 4.9 Rating
+          </div>
+          <div class="floating-card card-2">
+            <i class="fas fa-clock"></i> 25 min delivery
+          </div>
+          <div class="floating-card card-3">
+            🔥 Trending Today
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE STRIP ===== -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>🍕 Pizza</span><span>🍔 Burgers</span><span>🍣 Sushi</span><span>🌮 Tacos</span><span>🍜 Noodles</span><span>🥗 Salads</span><span>🍰 Desserts</span><span>🥤 Drinks</span>
+      <span>🍕 Pizza</span><span>🍔 Burgers</span><span>🍣 Sushi</span><span>🌮 Tacos</span><span>🍜 Noodles</span><span>🥗 Salads</span><span>🍰 Desserts</span><span>🥤 Drinks</span>
+    </div>
+  </div>
+
+  <!-- ===== CATEGORIES SECTION ===== -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse By</span>
+        <h2>Food <span class="highlight">Categories</span></h2>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card" data-category="pizza" onclick="window.location.href='menu.html?cat=pizza'" style="cursor:pointer">
+          <div class="cat-icon">🍕</div>
+          <h3>Pizza</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="burger" onclick="window.location.href='menu.html?cat=burger'" style="cursor:pointer">
+          <div class="cat-icon">🍔</div>
+          <h3>Burgers</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="sushi" onclick="window.location.href='menu.html?cat=sushi'" style="cursor:pointer">
+          <div class="cat-icon">🍣</div>
+          <h3>Sushi</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="noodles" onclick="window.location.href='menu.html?cat=noodles'" style="cursor:pointer">
+          <div class="cat-icon">🍜</div>
+          <h3>Noodles</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="salads" onclick="window.location.href='menu.html?cat=salads'" style="cursor:pointer">
+          <div class="cat-icon">🥗</div>
+          <h3>Salads</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="desserts" onclick="window.location.href='menu.html?cat=desserts'" style="cursor:pointer">
+          <div class="cat-icon">🍰</div>
+          <h3>Desserts</h3>
+          <span>4 items</span>
+        </div>
+        <div class="cat-card" data-category="tacos" onclick="window.location.href='menu.html?cat=tacos'" style="cursor:pointer">
+          <div class="cat-icon">🌮</div>
+          <h3>Tacos</h3>
+          <span>3 items</span>
+        </div>
+        <div class="cat-card" data-category="drinks" onclick="window.location.href='menu.html?cat=drinks'" style="cursor:pointer">
+          <div class="cat-icon">🥤</div>
+          <h3>Drinks</h3>
+          <span>4 items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU SECTION ===== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Specialties</span>
+        <h2>Trending <span class="highlight">Menu</span></h2>
+      </div>
+      <div class="menu-filters" style="flex-wrap:wrap;gap:10px">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="popular">⭐ Popular</button>
+        <button class="filter-btn" data-filter="new">✨ New</button>
+        <button class="filter-btn" data-filter="veg">🌱 Veg</button>
+        <button class="filter-btn" data-filter="nonveg">🍖 Non-Veg</button>
+        <button class="filter-btn" data-filter="burger">🍔 Burgers</button>
+        <button class="filter-btn" data-filter="pizza">🍕 Pizza</button>
+        <button class="filter-btn" data-filter="sushi">🍣 Sushi</button>
+        <button class="filter-btn" data-filter="noodles">🍜 Noodles</button>
+        <button class="filter-btn" data-filter="salads">🥗 Salads</button>
+        <button class="filter-btn" data-filter="desserts">🍰 Desserts</button>
+        <button class="filter-btn" data-filter="tacos">🌮 Tacos</button>
+        <button class="filter-btn" data-filter="drinks">🥤 Drinks</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <!-- Cards injected by JS -->
+      </div>
+      <div style="text-align:center;margin-top:48px">
+        <a href="menu.html" id="viewFullMenuBtn" style="display:inline-flex;align-items:center;gap:10px;padding:15px 36px;border-radius:50px;background:linear-gradient(135deg,#FF4500,#FF6B35);color:white;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;box-shadow:0 6px 20px rgba(255,69,0,0.3);transition:all 0.3s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 30px rgba(255,69,0,0.4)'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(255,69,0,0.3)'">
+          Explore Full Menu (30+ Dishes) <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS SECTION ===== -->
+  <section class="how-section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple Steps</span>
+        <h2>How <span class="highlight">Foodow</span> Works</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-card" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-icon">📍</div>
+          <h3>Set Location</h3>
+          <p>Enter your delivery address and discover restaurants near you instantly.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-icon">🍽️</div>
+          <h3>Choose Food</h3>
+          <p>Browse menus, explore trending dishes and customize your order to perfection.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-icon">💳</div>
+          <h3>Pay Easily</h3>
+          <p>Multiple secure payment options — cards, wallets, UPI, or cash on delivery.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-icon">🚀</div>
+          <h3>Fast Delivery</h3>
+          <p>Sit back and relax. Your food arrives hot, fresh and on time — guaranteed!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <div class="promo-text">
+        <span class="promo-tag">Limited Time Offer</span>
+        <h2>Get <span class="promo-discount">40% OFF</span> on your first order!</h2>
+        <p>Use code <strong>FOODOW40</strong> at checkout. Minimum order ₹299.</p>
+        <button class="btn-promo">Claim Your Deal <i class="fas fa-gift"></i></button>
+      </div>
+      <div class="promo-visual">
+        <div class="promo-emoji-stack">
+          <span>🍕</span><span>🍔</span><span>🌮</span><span>🍣</span>
+        </div>
+      </div>
+    </div>
+    <div class="promo-timer">
+      <span>Deal ends in:</span>
+      <div class="timer-blocks">
+        <div class="timer-block"><span id="timerH">08</span><small>hrs</small></div>
+        <span class="timer-colon">:</span>
+        <div class="timer-block"><span id="timerM">24</span><small>min</small></div>
+        <span class="timer-colon">:</span>
+        <div class="timer-block"><span id="timerS">00</span><small>sec</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHEFS SECTION ===== -->
+  <section class="chefs-section" id="chefs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Meet the Masters</span>
+        <h2>Our Star <span class="highlight">Chefs</span></h2>
+      </div>
+      <div class="chefs-grid">
+        <div class="chef-card" onclick="window.location.href='chef-detail.html?id=1'" style="cursor:pointer">
+          <div class="chef-img-wrap">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="Chef Marco" />
+            <div class="chef-overlay">
+              <div class="chef-socials">
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-instagram"></i></a>
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="chef-info">
+            <h3>Marco Rossi</h3>
+            <span>Italian Cuisine Expert</span>
+            <div class="chef-rating"><i class="fas fa-star"></i> 4.9</div>
+            <small style="color:var(--primary);font-size:0.78rem;margin-top:6px;display:block">View Dishes →</small>
+          </div>
+        </div>
+        <div class="chef-card featured-chef" onclick="window.location.href='chef-detail.html?id=2'" style="cursor:pointer">
+          <div class="chef-badge">⭐ Top Chef</div>
+          <div class="chef-img-wrap">
+            <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&q=80" alt="Chef Priya" />
+            <div class="chef-overlay">
+              <div class="chef-socials">
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-instagram"></i></a>
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="chef-info">
+            <h3>Ross Taylor</h3>
+            <span>Asian Fusion Specialist</span>
+            <div class="chef-rating"><i class="fas fa-star"></i> 5.0</div>
+            <small style="color:var(--primary);font-size:0.78rem;margin-top:6px;display:block">View Dishes →</small>
+          </div>
+        </div>
+        <div class="chef-card" onclick="window.location.href='chef-detail.html?id=3'" style="cursor:pointer">
+          <div class="chef-img-wrap">
+            <img src="Chef3.jpg" alt="Chef James" />
+            <div class="chef-overlay">
+              <div class="chef-socials">
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-instagram"></i></a>
+                <a href="#" onclick="event.stopPropagation()"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="chef-info">
+            <h3>Alesha Healy</h3>
+            <span>Grill &amp; BBQ Master</span>
+            <div class="chef-rating"><i class="fas fa-star"></i> 4.8</div>
+            <small style="color:var(--primary);font-size:0.78rem;margin-top:6px;display:block">View Dishes →</small>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        <a href="chef.html" style="display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;border:1px solid rgba(255,69,0,0.4);color:var(--primary);text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;transition:all 0.3s" onmouseover="this.style.background='rgba(255,69,0,0.08)'" onmouseout="this.style.background=''">Meet All Chefs <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APP SECTION ===== -->
+  <section class="app-section">
+    <div class="app-container">
+      <div class="app-text">
+        <span class="section-tag">Get The App</span>
+        <h2>Order Faster with the<br /><span class="highlight">Foodow App</span></h2>
+        <p>Live tracking, exclusive deals, and a smoother ordering experience — all in your pocket. Download now!</p>
+        <div class="app-buttons">
+          <a href="#" class="app-btn">
+            <i class="fab fa-apple"></i>
+            <div><small>Download on the</small><strong>App Store</strong></div>
+          </a>
+          <a href="#" class="app-btn">
+            <i class="fab fa-google-play"></i>
+            <div><small>Get it on</small><strong>Google Play</strong></div>
+          </a>
+        </div>
+      </div>
+      <div class="app-mockup">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="app-ui-header">
+              <span>📍 Delivery</span>
+              <span>🛒 2 items</span>
+            </div>
+            <div class="app-ui-search">🔍 Search for food...</div>
+            <div class="app-ui-cards">
+              <div class="app-ui-card">🍕 Margherita Pizza <span>₹299</span></div>
+              <div class="app-ui-card">🍔 Double Smash <span>₹349</span></div>
+              <div class="app-ui-card">🍣 Salmon Roll <span>₹449</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Customer Love</span>
+        <h2>What They <span class="highlight">Say</span></h2>
+      </div>
+      <div class="testimonials-slider" id="testimonialSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="t-quote">"</div>
+            <p>Foodow literally made me say WOW out loud when I tasted that pizza. The delivery was lightning fast too!</p>
+            <div class="t-user">
+              <div class="t-avatar">RK</div>
+              <div><strong>Rahul Kumar</strong><br /><small>⭐⭐⭐⭐⭐ Mumbai</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote">"</div>
+            <p>Best food delivery app hands down. The variety is insane, and the chefs clearly put love into every dish.</p>
+            <div class="t-user">
+              <div class="t-avatar">AN</div>
+              <div><strong>Ananya Nair</strong><br /><small>⭐⭐⭐⭐⭐ Bangalore</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote">"</div>
+            <p>The app is so smooth and the tracking feature is incredible. I watched my food travel from the kitchen to my door!</p>
+            <div class="t-user">
+              <div class="t-avatar">PJ</div>
+              <div><strong>Priyanka Joshi</strong><br /><small>⭐⭐⭐⭐⭐ Delhi</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote">"</div>
+            <p>40% off on my first order AND the food tasted like it came from a 5-star restaurant. Foodow is a game changer!</p>
+            <div class="t-user">
+              <div class="t-avatar">SK</div>
+              <div><strong>Saurabh Kapoor</strong><br /><small>⭐⭐⭐⭐⭐ Hyderabad</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2>We'd Love to <span class="highlight">Hear You</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Find Us</h4>
+              <p>42 Gourmet Lane, Food Street, Mumbai 400001</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@foodow.in</p>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help?" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell us about your experience or query..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Food<span class="logo-o">o</span><span class="logo-w">w</span></a>
+        <p>Food That Goes WOW! Delivering happiness, one meal at a time since 2021.</p>
+        <div class="footer-badges">
+          <span>🔒 Secure Payments</span>
+          <span>✅ FSSAI Certified</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#chefs">Our Chefs</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay in the Loop</h4>
+        <p>Get exclusive deals and new menu alerts!</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" />
+          <button><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Foodow. Made with ❤️ for food lovers. All rights reserved.</p>
+      <p>The <strong>W</strong> stands for <strong>WOW</strong> — because that's your reaction every time.</p>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Order</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <small>Add some delicious items!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total-price" id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-primary cart-checkout" onclick="window.location.href='cart.html'">View Cart &amp; Checkout <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Auth button update
+    (function() {
+      const user = JSON.parse(localStorage.getItem('foodow_user') || 'null');
+      const btn = document.getElementById('navAuthBtn');
+      if (btn && user) {
+        btn.textContent = '👋 ' + user.name.split(' ')[0];
+        btn.href = '#';
+        btn.onclick = function(e) {
+          e.preventDefault();
+          if (confirm('Logout from Foodow?')) {
+            localStorage.removeItem('foodow_user');
+            localStorage.removeItem('foodow_token');
+            location.reload();
+          }
+        };
+      }
+      // Sync cart count from localStorage
+      const cartData = JSON.parse(localStorage.getItem('foodow_cart') || '[]');
+      const countEl = document.getElementById('cartCount');
+      if (countEl) countEl.textContent = cartData.reduce((s,c) => s + c.qty, 0);
+    })();
+  </script>
+</body>
+</html>

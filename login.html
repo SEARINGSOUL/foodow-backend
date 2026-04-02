@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up — Foodow</title>
+  <meta name="description" content="Login or create your Foodow account to start ordering amazing food." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #FF4500;
+      --primary-2: #FF6B35;
+      --gold: #FFD700;
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --card: #1a1a1a;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0f0;
+      --muted: #888;
+      --radius: 16px;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .auth-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(255,69,0,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(255,107,53,0.12) 0%, transparent 55%);
+    }
+    .auth-bg-anim {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .auth-bg-anim span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,69,0,0.06);
+      animation: floatBall 8s ease-in-out infinite;
+    }
+    .auth-bg-anim span:nth-child(1) { width:200px; height:200px; top:-60px; left:10%; animation-delay:0s; }
+    .auth-bg-anim span:nth-child(2) { width:300px; height:300px; bottom:-100px; right:5%; animation-delay:2s; }
+    .auth-bg-anim span:nth-child(3) { width:150px; height:150px; top:40%; left:60%; animation-delay:4s; }
+    @keyframes floatBall { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+    .auth-wrapper {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 900px; max-width: 98vw;
+      min-height: 580px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      border: 1px solid var(--border);
+    }
+
+    /* LEFT PANEL */
+    .auth-left {
+      background: linear-gradient(135deg, #FF4500 0%, #FF6B35 50%, #FF8C42 100%);
+      padding: 60px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .auth-logo { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: white; margin-bottom: 32px; }
+    .auth-logo span { color: rgba(255,255,255,0.7); }
+    .auth-left h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 16px; }
+    .auth-left p { color: rgba(255,255,255,0.8); font-size: 1rem; line-height: 1.6; margin-bottom: 32px; }
+    .auth-features { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .auth-features li { display: flex; align-items: center; gap: 12px; color: white; font-size: 0.95rem; }
+    .auth-features li .feat-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+
+    /* RIGHT PANEL */
+    .auth-right {
+      background: var(--card);
+      padding: 50px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-tabs {
+      display: flex; gap: 0; margin-bottom: 32px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .auth-tab {
+      flex: 1; padding: 10px 0; border: none; cursor: pointer;
+      background: transparent; color: var(--muted);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+      border-radius: 10px; transition: all 0.3s;
+    }
+    .auth-tab.active {
+      background: var(--primary); color: white; font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255,69,0,0.3);
+    }
+    .auth-form { display: flex; flex-direction: column; gap: 18px; }
+    .auth-form-panel { display: none; }
+    .auth-form-panel.active { display: flex; flex-direction: column; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; }
+    .input-wrap input {
+      width: 100%; padding: 14px 16px 14px 44px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      transition: all 0.3s; outline: none;
+    }
+    .input-wrap input:focus { border-color: var(--primary); background: rgba(255,69,0,0.05); box-shadow: 0 0 0 3px rgba(255,69,0,0.1); }
+    .input-wrap .eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+    .auth-submit {
+      padding: 15px; border: none; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.5px; transition: all 0.3s; box-shadow: 0 6px 20px rgba(255,69,0,0.3);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .auth-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,69,0,0.4); }
+    .auth-divider { text-align: center; color: var(--muted); font-size: 0.85rem; position: relative; }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--border);
+    }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+    .social-btns { display: flex; gap: 12px; }
+    .social-btn {
+      flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: transparent; color: var(--text); cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.3s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+    .auth-footer-link { text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .auth-footer-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .auth-msg { padding: 12px 16px; border-radius: 10px; font-size: 0.88rem; display: none; }
+    .auth-msg.success { background: rgba(0,200,100,0.1); border: 1px solid rgba(0,200,100,0.3); color: #00c864; }
+    .auth-msg.error { background: rgba(255,69,0,0.1); border: 1px solid rgba(255,69,0,0.3); color: #ff6b35; }
+    .back-home { position: fixed; top: 24px; left: 24px; z-index: 10; text-decoration: none;
+      color: var(--muted); font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.05); padding: 10px 18px; border-radius: 50px;
+      border: 1px solid var(--border); transition: all 0.3s; }
+    .back-home:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    @media(max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; width: 100%; min-height: 100vh; border-radius: 0; }
+      .auth-left { display: none; }
+      .auth-right { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-bg"></div>
+  <div class="auth-bg-anim">
+    <span></span><span></span><span></span>
+  </div>
+
+  <a href="index.html" class="back-home">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+
+  <div class="auth-wrapper">
+    <!-- LEFT -->
+    <div class="auth-left">
+      <div class="auth-logo">Food<span>ow</span></div>
+      <h2>Taste the<br/>Magic 🔥</h2>
+      <p>Join thousands of food lovers and get exclusive deals, live order tracking, and faster checkout.</p>
+      <ul class="auth-features">
+        <li>
+          <div class="feat-icon">🚀</div>
+          <span>Lightning-fast delivery in 20 min</span>
+        </li>
+        <li>
+          <div class="feat-icon">🎁</div>
+          <span>40% off your very first order</span>
+        </li>
+        <li>
+          <div class="feat-icon">📍</div>
+          <span>Live GPS order tracking</span>
+        </li>
+        <li>
+          <div class="feat-icon">⭐</div>
+          <span>Access to exclusive chef specials</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="auth-right">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <div id="authMsg" class="auth-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form-panel active" id="loginPanel">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="••••••••" />
+            <button class="eye-btn" onclick="togglePwd('loginPassword',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="auth-submit" id="loginBtn" onclick="handleLogin()">
+          <span>Sign In</span> <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-btns">
+          <button class="social-btn" onclick="demoLogin()">
+            <i class="fas fa-user-circle"></i> Demo Login
+          </button>
+        </div>
+        <p class="auth-footer-link">New here? <a href="#" onclick="switchTab('register')">Create an account</a></p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form-panel" id="registerPanel">
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="regName" placeholder="Your full name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="regEmail" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="regPassword" placeholder="Min. 6 characters" />
+            <button class="eye-btn" onclick="togglePwd('regPassword',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="auth-submit" id="registerBtn" onclick="handleRegister()">
+          <span>Create Account</span> <i class="fas fa-arrow-right"></i>
+        </button>
+        <p class="auth-footer-link">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('loginPanel').classList.toggle('active', tab === 'login');
+      document.getElementById('registerPanel').classList.toggle('active', tab === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      hideMsg();
+    }
+
+    function togglePwd(id, btn) {
+      const inp = document.getElementById(id);
+      const isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.innerHTML = isText ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    }
+
+    function showMsg(msg, type) {
+      const el = document.getElementById('authMsg');
+      el.textContent = msg;
+      el.className = 'auth-msg ' + type;
+      el.style.display = 'block';
+    }
+    function hideMsg() { document.getElementById('authMsg').style.display = 'none'; }
+
+    function setLoading(btnId, loading) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? '<i class="fas fa-spinner fa-spin"></i> Please wait...'
+        : (btnId === 'loginBtn' ? '<span>Sign In</span> <i class="fas fa-arrow-right"></i>' : '<span>Create Account</span> <i class="fas fa-arrow-right"></i>');
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) return showMsg('Please fill in all fields.', 'error');
+      setLoading('loginBtn', true);
+      try {
+        const res = await fetch('http://localhost:3001/api/auth/login', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({email, password})
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('foodow_token', data.token);
+          localStorage.setItem('foodow_user', JSON.stringify(data.user));
+          showMsg('✅ Welcome back! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showMsg(data.message || 'Invalid credentials.', 'error');
+          setLoading('loginBtn', false);
+        }
+      } catch {
+        // Fallback: demo mode without server
+        if (email && password.length >= 4) {
+          const user = { name: email.split('@')[0], email };
+          localStorage.setItem('foodow_user', JSON.stringify(user));
+          showMsg('✅ Logged in (demo mode)! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showMsg('Server offline. Use demo login below.', 'error');
+          setLoading('loginBtn', false);
+        }
+      }
+    }
+
+    async function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      if (!name || !email || !password) return showMsg('Please fill in all fields.', 'error');
+      if (password.length < 6) return showMsg('Password must be at least 6 characters.', 'error');
+      setLoading('registerBtn', true);
+      try {
+        const res = await fetch('http://localhost:3001/api/auth/register', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({name, email, password})
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('foodow_token', data.token);
+          localStorage.setItem('foodow_user', JSON.stringify(data.user));
+          showMsg('🎉 Account created! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showMsg(data.message || 'Registration failed.', 'error');
+          setLoading('registerBtn', false);
+        }
+      } catch {
+        const user = { name, email };
+        localStorage.setItem('foodow_user', JSON.stringify(user));
+        showMsg('🎉 Account created (demo mode)! Redirecting...', 'success');
+        setTimeout(() => window.location.href = 'index.html', 1200);
+      }
+    }
+
+    function demoLogin() {
+      const user = { name: 'Demo User', email: 'demo@foodow.in' };
+      localStorage.setItem('foodow_user', JSON.stringify(user));
+      showMsg('✅ Demo login successful! Redirecting...', 'success');
+      setTimeout(() => window.location.href = 'index.html', 1000);
+    }
+
+    // Enter key support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const activePanel = document.querySelector('.auth-form-panel.active');
+        if (activePanel.id === 'loginPanel') handleLogin();
+        else handleRegister();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Foodow</title>
+  <meta name="description" content="Browse our full menu — burgers, pizza, sushi, noodles, salads, desserts and more." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #FF4500; --primary-2: #FF6B35; --gold: #FFD700;
+      --bg: #0d0d0d; --bg2: #141414; --card: #1a1a1a;
+      --border: rgba(255,255,255,0.08); --text: #f0f0f0; --muted: #888; --radius: 16px;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(13,13,13,0.9); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); }
+    .logo { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .logo-o { color: var(--primary); }
+    .logo-w { color: var(--gold); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .nav-link:hover { color: var(--text); }
+    .btn-cart { background: none; border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 50px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; transition: all 0.3s; }
+    .btn-cart:hover { border-color: var(--primary); color: var(--primary); }
+    .cart-count-badge { background: var(--primary); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+    .btn-login { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: white; border: none; padding: 9px 20px; border-radius: 50px; cursor: pointer; font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+
+    /* HERO */
+    .menu-hero { padding: 120px 40px 60px; text-align: center; background: radial-gradient(ellipse at center top, rgba(255,69,0,0.12) 0%, transparent 60%); }
+    .menu-hero .section-tag { display: inline-block; background: rgba(255,69,0,0.12); color: var(--primary); padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; border: 1px solid rgba(255,69,0,0.2); }
+    .menu-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 12px; }
+    .menu-hero h1 .highlight { background: linear-gradient(135deg, var(--primary), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .menu-hero p { color: var(--muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto; }
+
+    /* SEARCH */
+    .menu-search-wrap { max-width: 500px; margin: 28px auto 0; position: relative; }
+    .menu-search-wrap i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .menu-search { width: 100%; padding: 14px 18px 14px 48px; background: var(--card); border: 1px solid var(--border); border-radius: 50px; color: var(--text); font-size: 0.95rem; font-family: 'DM Sans', sans-serif; outline: none; transition: all 0.3s; }
+    .menu-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255,69,0,0.1); }
+
+    /* CATEGORY PILLS */
+    .category-pills { padding: 32px 40px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .cat-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: 50px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 0.9rem; font-weight: 500;
+      transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+    .cat-pill:hover { border-color: rgba(255,69,0,0.4); color: var(--text); }
+    .cat-pill.active { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 4px 20px rgba(255,69,0,0.35); font-weight: 700; }
+    .cat-pill .pill-emoji { font-size: 1.1rem; }
+    .cat-pill .pill-count { background: rgba(255,255,255,0.15); border-radius: 50px; padding: 2px 8px; font-size: 0.75rem; }
+    .cat-pill.active .pill-count { background: rgba(255,255,255,0.25); }
+
+    /* MENU GRID */
+    .menu-page-section { padding: 40px; max-width: 1400px; margin: 0 auto; }
+    .menu-results-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .menu-results-bar p { color: var(--muted); font-size: 0.9rem; }
+    .menu-results-bar span { color: var(--primary); font-weight: 700; }
+    .sort-select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; cursor: pointer; outline: none; }
+
+    .full-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+    }
+    .menu-card-full {
+      background: var(--card); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); transition: all 0.35s;
+      cursor: default;
+    }
+    .menu-card-full:hover { transform: translateY(-6px); border-color: rgba(255,69,0,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .mcf-img { position: relative; overflow: hidden; height: 210px; }
+    .mcf-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .menu-card-full:hover .mcf-img img { transform: scale(1.08); }
+    .mcf-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(13,13,13,0.85); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--gold); padding: 5px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 600;
+    }
+    .mcf-cat-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(255,69,0,0.9); color: white;
+      padding: 5px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+    }
+    .mcf-fav {
+      position: absolute; bottom: 14px; right: 14px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(13,13,13,0.8); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .mcf-fav.liked { background: rgba(255,69,0,0.2); border-color: var(--primary); color: var(--primary); }
+    .mcf-body { padding: 20px; }
+    .mcf-body h3 { font-family: 'Syne', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
+    .mcf-body p { color: var(--muted); font-size: 0.87rem; line-height: 1.5; margin-bottom: 14px; }
+    .mcf-chef { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .mcf-chef-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+    .mcf-chef span { font-size: 0.8rem; color: var(--muted); }
+    .mcf-chef strong { color: var(--text); }
+    .mcf-footer { display: flex; align-items: center; justify-content: space-between; }
+    .mcf-price { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .mcf-meta { display: flex; align-items: center; gap: 10px; }
+    .mcf-rating { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.2); color: var(--gold); padding: 4px 10px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+    .mcf-add {
+      width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white; font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,69,0,0.3);
+    }
+    .mcf-add:hover { transform: scale(1.15) rotate(90deg); }
+    .mcf-time { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+
+    /* Empty State */
+    .empty-state { text-align: center; padding: 80px 20px; color: var(--muted); }
+    .empty-state .es-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+    .empty-state h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--text); margin-bottom: 8px; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card); color: var(--text); padding: 14px 24px; border-radius: 50px; font-size: 0.92rem; border: 1px solid var(--border); z-index: 9999; opacity: 0; transition: all 0.4s; pointer-events: none; white-space: nowrap; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media(max-width: 768px) {
+      .navbar { padding: 14px 20px; }
+      .menu-hero { padding: 100px 20px 40px; }
+      .category-pills { padding: 24px 20px 0; gap: 8px; }
+      .menu-page-section { padding: 24px 20px; }
+      .full-menu-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Food<span class="logo-o">o</span><span class="logo-w">w</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="chef.html" class="nav-link">Chefs</a>
+      <button class="btn-cart" onclick="window.location.href='cart.html'">
+        <i class="fas fa-shopping-bag"></i>
+        <div class="cart-count-badge" id="cartCount">0</div>
+      </button>
+      <a href="login.html" class="btn-login" id="authBtn">Login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="menu-hero">
+    <span class="section-tag">🍽️ Full Menu</span>
+    <h1>Explore Our <span class="highlight">Delicious</span> Menu</h1>
+    <p>Over 30+ dishes crafted by our star chefs. Filter by category and find your favorite!</p>
+    <div class="menu-search-wrap">
+      <i class="fas fa-search"></i>
+      <input class="menu-search" type="text" id="menuSearch" placeholder="Search dishes, chefs..." oninput="renderMenuPage()" />
+    </div>
+  </div>
+
+  <!-- CATEGORY PILLS -->
+  <div class="category-pills" id="categoryPills">
+    <button class="cat-pill active" data-cat="all" onclick="selectCat(this)">
+      <span class="pill-emoji">🍽️</span> All Items <span class="pill-count">30+</span>
+    </button>
+    <button class="cat-pill" data-cat="burger" onclick="selectCat(this)">
+      <span class="pill-emoji">🍔</span> Burgers <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="pizza" onclick="selectCat(this)">
+      <span class="pill-emoji">🍕</span> Pizza <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="sushi" onclick="selectCat(this)">
+      <span class="pill-emoji">🍣</span> Sushi <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="noodles" onclick="selectCat(this)">
+      <span class="pill-emoji">🍜</span> Noodles <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="salads" onclick="selectCat(this)">
+      <span class="pill-emoji">🥗</span> Salads <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="desserts" onclick="selectCat(this)">
+      <span class="pill-emoji">🍰</span> Desserts <span class="pill-count">4</span>
+    </button>
+    <button class="cat-pill" data-cat="tacos" onclick="selectCat(this)">
+      <span class="pill-emoji">🌮</span> Tacos <span class="pill-count">3</span>
+    </button>
+    <button class="cat-pill" data-cat="drinks" onclick="selectCat(this)">
+      <span class="pill-emoji">🥤</span> Drinks <span class="pill-count">4</span>
+    </button>
+  </div>
+
+  <!-- MENU SECTION -->
+  <div class="menu-page-section">
+    <div class="menu-results-bar">
+      <p id="resultsText">Showing <span id="resultsCount">0</span> items</p>
+      <select class="sort-select" id="sortSelect" onchange="renderMenuPage()">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <div class="full-menu-grid" id="fullMenuGrid"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const fullMenuData = [
+      // BURGERS
+      { id: 1, name:'Smash Burger Deluxe', cat:'burger', desc:'Double smashed patties, American cheese, secret sauce & pickles.', price:349, rating:4.9, tag:'🔥 Hot', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:25, img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80' },
+      { id: 2, name:'BBQ Chicken Burger', cat:'burger', desc:'Grilled chicken, smoky BBQ sauce, crispy onion rings & coleslaw.', price:299, rating:4.7, tag:'🤤 Bestseller', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:22, img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500&q=80' },
+      { id: 3, name:'Veggie Delight Burger', cat:'burger', desc:'Black bean patty, avocado, lettuce, tomato & vegan aioli.', price:249, rating:4.5, tag:'🌱 Vegan', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:20, img:'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=500&q=80' },
+      { id: 4, name:'Double Decker Monster', cat:'burger', desc:'Triple beef, bacon, jalapeños, egg & habanero sauce.', price:449, rating:4.8, tag:'👑 King', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:30, img:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80' },
+      // PIZZA
+      { id: 5, name:'Margherita Supreme', cat:'pizza', desc:'San Marzano tomatoes, fresh mozzarella, basil & olive oil.', price:299, rating:4.8, tag:'⭐ Classic', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:28, img:'margaretta.jpg' },
+      { id: 6, name:'Chicken Tikka Pizza', cat:'pizza', desc:'Tandoori chicken, bell peppers & mozzarella on naan crust.', price:359, rating:4.7, tag:'🇮🇳 Desi Fusion', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:32, img:'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=500&q=80' },
+      { id: 7, name:'BBQ Chicken Pizza', cat:'pizza', desc:'Smoky BBQ base, pulled chicken, caramelized onions & mozzarella.', price:379, rating:4.6, tag:'🔥 Smoky', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:30, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80' },
+      { id: 8, name:'Veggie Supreme Pizza', cat:'pizza', desc:'Roasted bell peppers, mushrooms, olives, spinach & pesto.', price:319, rating:4.5, tag:'🌿 Garden', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:28, img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80' },
+      // SUSHI
+      { id: 9, name:'Salmon Dragon Roll', cat:'sushi', desc:'Fresh salmon, avocado, cucumber with spicy mayo glaze.', price:449, rating:4.7, tag:'✨ New', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:20, img:'salmon.jpg' },
+      { id: 10, name:'Tuna Nigiri (6pc)', cat:'sushi', desc:'Premium Atlantic tuna, wasabi, pickled ginger & soy glaze.', price:399, rating:4.8, tag:'🐟 Premium', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:18, img:'https://images.unsplash.com/photo-1534482421-64566f976cfa?w=500&q=80' },
+      { id: 11, name:'California Roll (8pc)', cat:'sushi', desc:'Crab, avocado, cucumber & tobiko in toasted sesame roll.', price:329, rating:4.6, tag:'🌊 Sea', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:18, img:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=500&q=80' },
+      { id: 12, name:'Rainbow Roll (10pc)', cat:'sushi', desc:'Multi-fish assorted roll with avocado and masago strips.', price:499, rating:4.9, tag:'🌈 Special', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:22, img:'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&q=80' },
+      // NOODLES
+      { id: 13, name:'Truffle Ramen Bowl', cat:'noodles', desc:'Rich tonkotsu broth, chashu pork, soft egg & truffle oil.', price:399, rating:5.0, tag:'👑 Top Rated', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:25, img:'https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=500&q=80' },
+      { id: 14, name:'Pad Thai Classic', cat:'noodles', desc:'Rice noodles, shrimp, bean sprouts, peanuts & tamarind sauce.', price:319, rating:4.6, tag:'🇹🇭 Thai', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:22, img:'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=500&q=80' },
+      { id: 15, name:'Singapore Noodles', cat:'noodles', desc:'Thin rice noodles, curry powder, shrimp, char siu & egg.', price:289, rating:4.5, tag:'🌶️ Spicy', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:20, img:'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500&q=80' },
+      { id: 16, name:'Dan Dan Noodles', cat:'noodles', desc:'Sichuan spiced minced pork, sesame paste & chilli oil.', price:339, rating:4.7, tag:'🔥 Sichuan', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:22, img:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&q=80' },
+      // SALADS
+      { id: 17, name:'Garden Buddha Bowl', cat:'salads', desc:'Quinoa, roasted veggies, avocado, hummus & tahini drizzle.', price:269, rating:4.6, tag:'🌱 Vegan', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:15, img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80' },
+      { id: 18, name:'Caesar Salad', cat:'salads', desc:'Romaine, parmesan, anchovies, croutons & house Caesar dressing.', price:229, rating:4.4, tag:'🥗 Classic', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:12, img:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=500&q=80' },
+      { id: 19, name:'Greek Feta Salad', cat:'salads', desc:'Cucumber, tomato, olives, feta, red onion & oregano dressing.', price:249, rating:4.5, tag:'🇬🇷 Greek', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:12, img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80' },
+      { id: 20, name:'Quinoa Power Bowl', cat:'salads', desc:'Tri-color quinoa, roasted beets, goat cheese, walnuts & balsamic.', price:289, rating:4.7, tag:'💪 Protein', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:15, img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80' },
+      // DESSERTS
+      { id: 21, name:'Matcha Lava Cake', cat:'desserts', desc:'Japanese matcha cake with molten white chocolate center.', price:199, rating:4.8, tag:'✨ New', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:18, img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80' },
+      { id: 22, name:'Classic Tiramisu', cat:'desserts', desc:'Espresso-soaked ladyfingers, mascarpone & dusted cocoa.', price:219, rating:4.7, tag:'☕ Italian', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:10, img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&q=80' },
+      { id: 23, name:'NY Cheesecake Slice', cat:'desserts', desc:'Creamy New York style cheesecake on graham cracker crust.', price:179, rating:4.6, tag:'🗽 NY Style', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:10, img:'https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=500&q=80' },
+      { id: 24, name:'Gulab Jamun (4pc)', cat:'desserts', desc:'Soft milk solid dumplings soaked in rose-cardamom sugar syrup.', price:129, rating:4.9, tag:'🇮🇳 Desi', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:8, img:'https://images.unsplash.com/photo-1567337710282-00832b415979?w=500&q=80' },
+      // TACOS
+      { id: 25, name:'Birria Tacos (3pc)', cat:'tacos', desc:'Slow-braised beef birria in crispy tortillas with consommé.', price:329, rating:4.9, tag:'🔥 Trending', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:28, img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80' },
+      { id: 26, name:'Grilled Chicken Tacos', cat:'tacos', desc:'Marinated chicken, mango salsa, avocado & lime crema.', price:279, rating:4.7, tag:'🍗 Grilled', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:22, img:'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=500&q=80' },
+      { id: 27, name:'Baja Fish Tacos (3pc)', cat:'tacos', desc:'Beer-battered halibut, pickled cabbage, chipotle & pico de gallo.', price:299, rating:4.6, tag:'🐠 Baja', chef:'Alesha Healy', chefImg:'https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=80&q=80', time:24, img:'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=500&q=80' },
+      // DRINKS
+      { id: 28, name:'Mango Lassi', cat:'drinks', desc:'Thick creamy yogurt blended with Alphonso mangoes & cardamom.', price:99, rating:4.8, tag:'🥭 Classic', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:5, img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80' },
+      { id: 29, name:'Cold Brew Coffee', cat:'drinks', desc:'18-hour cold steeped dark roast over crushed ice, unsweetened.', price:149, rating:4.6, tag:'☕ Brew', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:5, img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80' },
+      { id: 30, name:'Fresh Lemonade', cat:'drinks', desc:'Hand-squeezed lemons, cane sugar, fresh mint & sparkling water.', price:79, rating:4.5, tag:'🍋 Fresh', chef:'Marco Rossi', chefImg:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=80&q=80', time:5, img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80' },
+      { id: 31, name:'Masala Chai', cat:'drinks', desc:'Ginger, cardamom, cinnamon, cloves & milk brewed to perfection.', price:69, rating:4.9, tag:'🇮🇳 Desi', chef:'Ross Taylor', chefImg:'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=80&q=80', time:5, img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80' },
+    ];
+
+    let activeCat = 'all';
+    let cart = JSON.parse(localStorage.getItem('foodow_cart') || '[]');
+
+    function updateCartCount() {
+      const total = cart.reduce((s,c) => s + c.qty, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    function selectCat(btn) {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderMenuPage();
+    }
+
+    function renderMenuPage() {
+      const search = document.getElementById('menuSearch').value.toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      let items = activeCat === 'all' ? [...fullMenuData] : fullMenuData.filter(i => i.cat === activeCat);
+      if (search) items = items.filter(i => i.name.toLowerCase().includes(search) || i.chef.toLowerCase().includes(search) || i.cat.includes(search));
+      if (sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+      else if (sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+      else if (sort === 'rating') items.sort((a,b) => b.rating - a.rating);
+
+      document.getElementById('resultsCount').textContent = items.length;
+      const grid = document.getElementById('fullMenuGrid');
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span class="es-icon">🔍</span><h3>No dishes found</h3><p>Try a different category or search term</p></div>`;
+        return;
+      }
+      grid.innerHTML = items.map(item => `
+        <div class="menu-card-full">
+          <div class="mcf-img">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            <span class="mcf-tag">${item.tag}</span>
+            <span class="mcf-cat-badge">${getCatEmoji(item.cat)} ${capitalize(item.cat)}</span>
+            <button class="mcf-fav" onclick="this.classList.toggle('liked')" aria-label="Favourite">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+          <div class="mcf-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="mcf-chef">
+              <img class="mcf-chef-av" src="${item.chefImg}" alt="${item.chef}" />
+              <span>By <strong>${item.chef}</strong></span>
+            </div>
+            <div class="mcf-time"><i class="fas fa-clock"></i> Ready in ${item.time} min</div>
+            <div class="mcf-footer" style="margin-top:14px">
+              <span class="mcf-price">₹${item.price}</span>
+              <div class="mcf-meta">
+                <span class="mcf-rating">⭐ ${item.rating}</span>
+                <button class="mcf-add" onclick="addToCart(${item.id})" data-id="${item.id}" aria-label="Add to cart">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getCatEmoji(cat) {
+      const map = {burger:'🍔',pizza:'🍕',sushi:'🍣',noodles:'🍜',salads:'🥗',desserts:'🍰',tacos:'🌮',drinks:'🥤'};
+      return map[cat] || '🍽️';
+    }
+    function capitalize(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+    function addToCart(id) {
+      const item = fullMenuData.find(i => i.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else cart.push({...item, qty: 1});
+      localStorage.setItem('foodow_cart', JSON.stringify(cart));
+      updateCartCount();
+      showToast(`✅ ${item.name} added to cart!`);
+      const btn = document.querySelector(`.mcf-add[data-id="${id}"]`);
+      if (btn) { btn.style.transform = 'scale(1.5) rotate(90deg)'; setTimeout(() => btn.style.transform = '', 300); }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // Auth
+    function updateAuth() {
+      const user = JSON.parse(localStorage.getItem('foodow_user') || 'null');
+      const btn = document.getElementById('authBtn');
+      if (user) { btn.textContent = `👋 ${user.name.split(' ')[0]}`; btn.href = '#'; btn.onclick = () => { if(confirm('Logout?')) { localStorage.removeItem('foodow_user'); location.reload(); } }; }
+    }
+
+    // URL param to pre-select category
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) {
+      const pill = document.querySelector(`.cat-pill[data-cat="${urlCat}"]`);
+      if (pill) { document.querySelector('.cat-pill.active').classList.remove('active'); pill.classList.add('active'); activeCat = urlCat; }
+    }
+
+    updateCartCount();
+    updateAuth();
+    renderMenuPage();
+  </script>
+</body>
+</html>

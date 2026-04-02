@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Chefs — Foodow</title>
+  <meta name="description" content="Meet the talented chefs behind every delicious Foodow dish." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--primary:#FF4500;--primary-2:#FF6B35;--gold:#FFD700;--bg:#0d0d0d;--bg2:#141414;--card:#1a1a1a;--border:rgba(255,255,255,0.08);--text:#f0f0f0;--muted:#888;--radius:16px}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,13,13,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--text);text-decoration:none}
+    .logo-o{color:var(--primary)}.logo-w{color:var(--gold)}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+    .nav-link:hover{color:var(--text)}
+    .btn-cart{background:none;border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:0.9rem;transition:all 0.3s}
+    .btn-cart:hover{border-color:var(--primary);color:var(--primary)}
+    .cart-count-badge{background:var(--primary);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700}
+    .btn-login{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:white;border:none;padding:9px 20px;border-radius:50px;cursor:pointer;font-size:0.88rem;font-weight:600;text-decoration:none}
+
+    .chefs-hero{padding:130px 40px 60px;text-align:center;background:radial-gradient(ellipse at center top,rgba(255,69,0,0.12) 0%,transparent 60%)}
+    .section-tag{display:inline-block;background:rgba(255,69,0,0.12);color:var(--primary);padding:6px 16px;border-radius:50px;font-size:0.85rem;font-weight:600;margin-bottom:16px;border:1px solid rgba(255,69,0,0.2)}
+    .chefs-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;margin-bottom:12px}
+    .chefs-hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .chefs-hero p{color:var(--muted);font-size:1.05rem;max-width:500px;margin:0 auto}
+
+    .chefs-page{padding:60px 40px;max-width:1300px;margin:0 auto}
+    .chefs-full-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:36px}
+
+    .chef-card-full{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--border);transition:all 0.4s;cursor:pointer;position:relative}
+    .chef-card-full:hover{transform:translateY(-8px);border-color:rgba(255,69,0,0.4);box-shadow:0 24px 60px rgba(0,0,0,0.5)}
+    .chef-hero-img{position:relative;height:300px;overflow:hidden}
+    .chef-hero-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+    .chef-card-full:hover .chef-hero-img img{transform:scale(1.07)}
+    .chef-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(13,13,13,0.95))}
+    .chef-top-badge{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,var(--gold),#FFA500);color:#000;padding:6px 14px;border-radius:50px;font-size:0.78rem;font-weight:800;letter-spacing:0.5px}
+    .chef-socials-float{position:absolute;top:16px;right:16px;display:flex;gap:8px}
+    .chef-soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(13,13,13,0.8);border:1px solid rgba(255,255,255,0.15);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:all 0.3s;text-decoration:none}
+    .chef-soc-btn:hover{background:var(--primary);border-color:var(--primary);color:white}
+    .chef-name-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px}
+    .chef-name-overlay h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:4px}
+    .chef-name-overlay .chef-specialty{color:var(--primary);font-size:0.9rem;font-weight:600}
+    .chef-card-body{padding:24px}
+    .chef-stats-row{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px}
+    .chef-stat-item{flex:1;padding:14px 12px;text-align:center;border-right:1px solid var(--border);background:rgba(255,255,255,0.02)}
+    .chef-stat-item:last-child{border-right:none}
+    .chef-stat-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);display:block}
+    .chef-stat-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+    .chef-bio{color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:20px}
+    .chef-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+    .chef-tag{background:rgba(255,69,0,0.08);border:1px solid rgba(255,69,0,0.2);color:var(--primary);padding:5px 12px;border-radius:50px;font-size:0.78rem;font-weight:600}
+    .btn-view-chef{width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:white;font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.3px}
+    .btn-view-chef:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,69,0,0.35)}
+
+    @media(max-width:768px){.navbar{padding:14px 20px}.chefs-hero{padding:100px 20px 40px}.chefs-page{padding:40px 20px}.chefs-full-grid{grid-template-columns:1fr;gap:24px}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Food<span class="logo-o">o</span><span class="logo-w">w</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <button class="btn-cart" onclick="window.location.href='cart.html'">
+        <i class="fas fa-shopping-bag"></i>
+        <div class="cart-count-badge" id="cartCount">0</div>
+      </button>
+      <a href="login.html" class="btn-login" id="authBtn">Login</a>
+    </div>
+  </nav>
+
+  <div class="chefs-hero">
+    <span class="section-tag">👨‍🍳 Meet the Masters</span>
+    <h1>Our Star <span class="highlight">Chefs</span></h1>
+    <p>Three Michelin-inspired culinary artists behind every bite you love. Click any chef to explore their signature dishes.</p>
+  </div>
+
+  <div class="chefs-page">
+    <div class="chefs-full-grid" id="chefsGrid"></div>
+  </div>
+
+  <script>
+    const chefsData = [
+      {
+        id: 1,
+        name: 'Marco Rossi',
+        specialty: 'Italian Cuisine Expert',
+        rating: 4.9,
+        dishes: 47,
+        exp: '15 Yrs',
+        orders: '12K+',
+        bio: 'Born in Venice and trained at Le Cordon Bleu Paris, Marco brings the soul of authentic Italian cooking to every dish. Known for his signature thin-crust pizzas and hand-rolled pasta, he believes great food is pure feeling.',
+        tags: ['Pizza', 'Pasta', 'Salads', 'Desserts'],
+        badge: '⭐ Michelin Star',
+        img: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80'
+      },
+      {
+        id: 2,
+        name: 'Ross Taylor',
+        specialty: 'Asian Fusion Specialist',
+        rating: 5.0,
+        dishes: 62,
+        exp: '12 Yrs',
+        orders: '18K+',
+        bio: 'Ross studied under renowned chefs in Tokyo, Bangkok and Mumbai. He masterfully blends the delicate balance of Asian flavors — from melt-in-mouth sushi to soul-warming ramen and vibrant Indian-inspired fusion dishes.',
+        tags: ['Sushi', 'Ramen', 'Indian Fusion', 'Drinks'],
+        badge: '👑 Top Chef',
+        img: 'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=600&q=80'
+      },
+      {
+        id: 3,
+        name: 'Alesha Healy',
+        specialty: 'Grill & BBQ Master',
+        rating: 4.8,
+        dishes: 38,
+        exp: '10 Yrs',
+        orders: '9K+',
+        bio: 'Alesha is a Texas-born grill maestro with deep roots in the American BBQ tradition. From perfectly smashed burgers to slow-braised birria tacos, her cooking is bold, unapologetic, and insanely satisfying.',
+        tags: ['Burgers', 'BBQ', 'Tacos', 'Desserts'],
+        badge: '🔥 Grill King',
+        img: 'Chef3.jpg'
+      }
+    ];
+
+    function renderChefs() {
+      const grid = document.getElementById('chefsGrid');
+      grid.innerHTML = chefsData.map(chef => `
+        <div class="chef-card-full" onclick="window.location.href='chef-detail.html?id=${chef.id}'">
+          <div class="chef-hero-img">
+            <img src="${chef.img}" alt="${chef.name}" loading="lazy" />
+            <div class="chef-img-overlay"></div>
+            <div class="chef-top-badge">${chef.badge}</div>
+            <div class="chef-socials-float">
+              <a class="chef-soc-btn" href="#" onclick="event.stopPropagation()"><i class="fab fa-instagram"></i></a>
+              <a class="chef-soc-btn" href="#" onclick="event.stopPropagation()"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="chef-name-overlay">
+              <h2>${chef.name}</h2>
+              <span class="chef-specialty">${chef.specialty}</span>
+            </div>
+          </div>
+          <div class="chef-card-body">
+            <div class="chef-stats-row">
+              <div class="chef-stat-item"><span class="chef-stat-val">⭐ ${chef.rating}</span><span class="chef-stat-lbl">Rating</span></div>
+              <div class="chef-stat-item"><span class="chef-stat-val">${chef.dishes}</span><span class="chef-stat-lbl">Dishes</span></div>
+              <div class="chef-stat-item"><span class="chef-stat-val">${chef.exp}</span><span class="chef-stat-lbl">Exp.</span></div>
+              <div class="chef-stat-item"><span class="chef-stat-val">${chef.orders}</span><span class="chef-stat-lbl">Orders</span></div>
+            </div>
+            <p class="chef-bio">${chef.bio}</p>
+            <div class="chef-tags">${chef.tags.map(t => `<span class="chef-tag">${t}</span>`).join('')}</div>
+            <button class="btn-view-chef">
+              <span>View Signature Dishes</span> <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('foodow_cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.reduce((s,c) => s + c.qty, 0);
+    }
+
+    function updateAuth() {
+      const user = JSON.parse(localStorage.getItem('foodow_user') || 'null');
+      const btn = document.getElementById('authBtn');
+      if (user) {
+        btn.textContent = `👋 ${user.name.split(' ')[0]}`;
+        btn.onclick = () => { if(confirm('Logout?')) { localStorage.removeItem('foodow_user'); location.reload(); } };
+      }
+    }
+
+    renderChefs();
+    updateCartCount();
+    updateAuth();
+  </script>
+</body>
+</html>
