@@ -3,6 +3,7 @@
 // ===================================
 
 // =========== LOADER ===========
+console.log("JS loaded");
 window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('loader').classList.add('hidden');
@@ -11,44 +12,6 @@ window.addEventListener('load', () => {
   }, 2200);
 });
 
-// =========== CUSTOM CURSOR ===========
-const cursor = document.getElementById('cursor');
-const follower = document.getElementById('cursorFollower');
-let mouseX = 0, mouseY = 0;
-let followerX = 0, followerY = 0;
-
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top = mouseY + 'px';
-});
-
-function animateFollower() {
-  followerX += (mouseX - followerX) * 0.15;
-  followerY += (mouseY - followerY) * 0.15;
-  follower.style.left = followerX + 'px';
-  follower.style.top = followerY + 'px';
-  requestAnimationFrame(animateFollower);
-}
-animateFollower();
-
-document.querySelectorAll('a, button, .cat-card, .menu-card, .chef-card, .filter-btn').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '20px';
-    cursor.style.height = '20px';
-    cursor.style.background = '#FFD700';
-    follower.style.width = '50px';
-    follower.style.height = '50px';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px';
-    cursor.style.height = '10px';
-    cursor.style.background = '#FF4500';
-    follower.style.width = '36px';
-    follower.style.height = '36px';
-  });
-});
 
 // =========== NAVBAR SCROLL ===========
 const navbar = document.getElementById('navbar');
@@ -111,12 +74,12 @@ const menuData = [
   { id:12, name:'Veggie Delight Burger', category:'veg burger new',          desc:'Black bean patty, avocado, lettuce, tomato & vegan aioli.',       price:249, rating:'4.5', tag:'🌱 Vegan',     img:'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&q=80' },
   { id:13, name:'Double Decker Monster', category:'nonveg burger',           desc:'Triple beef, bacon, jalapeños, egg & habanero sauce.',            price:449, rating:'4.8', tag:'👑 King',      img:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&q=80' },
   // PIZZA
-  { id:2,  name:'Margherita Supreme',   category:'popular veg pizza',        desc:'San Marzano tomatoes, fresh mozzarella, basil & olive oil.',      price:299, rating:'4.8', tag:'⭐ Classic',  img:'https://images.unsplash.com/photo-1604382354936-07c5d9983ef9?w=400&q=80' },
+  { id:2,  name:'Margherita Supreme',   category:'popular veg pizza',        desc:'San Marzano tomatoes, fresh mozzarella, basil & olive oil.',      price:299, rating:'4.8', tag:'⭐ Classic',  img:'margaretta.jpg' },
   { id:8,  name:'Chicken Tikka Pizza',  category:'nonveg popular pizza',     desc:'Tandoori chicken, bell peppers & mozzarella on naan crust.',      price:359, rating:'4.7', tag:'🇮🇳 Fusion', img:'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=400&q=80' },
   { id:21, name:'BBQ Chicken Pizza',    category:'nonveg pizza',             desc:'Smoky BBQ base, pulled chicken, caramelized onions & mozzarella.',price:379, rating:'4.6', tag:'🔥 Smoky',    img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80' },
   { id:22, name:'Veggie Supreme Pizza', category:'veg pizza new',            desc:'Roasted bell peppers, mushrooms, olives, spinach & pesto.',       price:319, rating:'4.5', tag:'🌿 Garden',   img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80' },
   // SUSHI
-  { id:3,  name:'Salmon Dragon Roll',   category:'new nonveg sushi',         desc:'Fresh salmon, avocado, cucumber with spicy mayo glaze.',          price:449, rating:'4.7', tag:'✨ New',      img:'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=400&q=80' },
+  { id:3,  name:'Salmon Dragon Roll',   category:'new nonveg sushi',         desc:'Fresh salmon, avocado, cucumber with spicy mayo glaze.',          price:449, rating:'4.7', tag:'✨ New',      img:'salmon.jpg' },
   { id:31, name:'Tuna Nigiri (6pc)',     category:'nonveg sushi popular',     desc:'Premium Atlantic tuna, wasabi, pickled ginger & soy glaze.',      price:399, rating:'4.8', tag:'🐟 Premium',  img:'https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&q=80' },
   { id:32, name:'California Roll (8pc)',category:'nonveg sushi',              desc:'Crab, avocado, cucumber & tobiko in toasted sesame roll.',        price:329, rating:'4.6', tag:'🌊 Sea',      img:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400&q=80' },
   { id:33, name:'Rainbow Roll (10pc)',  category:'nonveg sushi popular new', desc:'Multi-fish assorted roll with avocado and masago strips.',        price:499, rating:'4.9', tag:'🌈 Special',  img:'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&q=80' },
@@ -339,20 +302,24 @@ function showToast(msg) {
 }
 
 // =========== COUNTDOWN TIMER ===========
-let endTime = Date.now() + (8 * 3600 + 24 * 60) * 1000;
+window.onload = () => {
+  let endTime = Date.now() + (8 * 3600 + 24 * 60) * 1000;
 
-function updateTimer() {
-  const diff = Math.max(0, endTime - Date.now());
-  const h = Math.floor(diff / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  document.getElementById('timerH').textContent = String(h).padStart(2, '0');
-  document.getElementById('timerM').textContent = String(m).padStart(2, '0');
-  document.getElementById('timerS').textContent = String(s).padStart(2, '0');
-}
-setInterval(updateTimer, 1000);
-updateTimer();
+  function updateTimer() {
+    const diff = Math.max(0, endTime - Date.now());
 
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('timerH').textContent = String(h).padStart(2, '0');
+    document.getElementById('timerM').textContent = String(m).padStart(2, '0');
+    document.getElementById('timerS').textContent = String(s).padStart(2, '0');
+  }
+
+  setInterval(updateTimer, 1000);
+  updateTimer();
+};
 // =========== COUNTER ANIMATION ===========
 function animateCounters() {
   document.querySelectorAll('.stat-num').forEach(el => {

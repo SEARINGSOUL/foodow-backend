@@ -231,12 +231,6 @@
         <button class="auth-submit" id="loginBtn" onclick="handleLogin()">
           <span>Sign In</span> <i class="fas fa-arrow-right"></i>
         </button>
-        <div class="auth-divider">or continue with</div>
-        <div class="social-btns">
-          <button class="social-btn" onclick="demoLogin()">
-            <i class="fas fa-user-circle"></i> Demo Login
-          </button>
-        </div>
         <p class="auth-footer-link">New here? <a href="#" onclick="switchTab('register')">Create an account</a></p>
       </div>
 
@@ -310,7 +304,7 @@
       if (!email || !password) return showMsg('Please fill in all fields.', 'error');
       setLoading('loginBtn', true);
       try {
-        const res = await fetch('http://localhost:3001/api/auth/login', {
+        const res = await fetch('/api/auth/login', {
           method: 'POST', headers: {'Content-Type':'application/json'},
           body: JSON.stringify({email, password})
         });
@@ -321,20 +315,12 @@
           showMsg('✅ Welcome back! Redirecting...', 'success');
           setTimeout(() => window.location.href = 'index.html', 1200);
         } else {
-          showMsg(data.message || 'Invalid credentials.', 'error');
+          showMsg('⚠️ Email or password is incorrect. Please try again.', 'error');
           setLoading('loginBtn', false);
         }
       } catch {
-        // Fallback: demo mode without server
-        if (email && password.length >= 4) {
-          const user = { name: email.split('@')[0], email };
-          localStorage.setItem('foodow_user', JSON.stringify(user));
-          showMsg('✅ Logged in (demo mode)! Redirecting...', 'success');
-          setTimeout(() => window.location.href = 'index.html', 1200);
-        } else {
-          showMsg('Server offline. Use demo login below.', 'error');
-          setLoading('loginBtn', false);
-        }
+        showMsg('❌ Cannot connect to server. Please make sure the server is running.', 'error');
+        setLoading('loginBtn', false);
       }
     }
 
@@ -346,33 +332,26 @@
       if (password.length < 6) return showMsg('Password must be at least 6 characters.', 'error');
       setLoading('registerBtn', true);
       try {
-        const res = await fetch('http://localhost:3001/api/auth/register', {
+        const res = await fetch('/api/auth/register', {
           method: 'POST', headers: {'Content-Type':'application/json'},
           body: JSON.stringify({name, email, password})
         });
         const data = await res.json();
         if (res.ok) {
-          localStorage.setItem('foodow_token', data.token);
-          localStorage.setItem('foodow_user', JSON.stringify(data.user));
-          showMsg('🎉 Account created! Redirecting...', 'success');
-          setTimeout(() => window.location.href = 'index.html', 1200);
+          showMsg('🎉 Account created! Please sign in with your new credentials.', 'success');
+          document.getElementById('regName').value = '';
+          document.getElementById('regEmail').value = '';
+          document.getElementById('regPassword').value = '';
+          setTimeout(() => switchTab('login'), 1800);
+          setLoading('registerBtn', false);
         } else {
-          showMsg(data.message || 'Registration failed.', 'error');
+          showMsg(data.message || 'Registration failed. Please try again.', 'error');
           setLoading('registerBtn', false);
         }
       } catch {
-        const user = { name, email };
-        localStorage.setItem('foodow_user', JSON.stringify(user));
-        showMsg('🎉 Account created (demo mode)! Redirecting...', 'success');
-        setTimeout(() => window.location.href = 'index.html', 1200);
+        showMsg('❌ Cannot connect to server. Please make sure the server is running.', 'error');
+        setLoading('registerBtn', false);
       }
-    }
-
-    function demoLogin() {
-      const user = { name: 'Demo User', email: 'demo@foodow.in' };
-      localStorage.setItem('foodow_user', JSON.stringify(user));
-      showMsg('✅ Demo login successful! Redirecting...', 'success');
-      setTimeout(() => window.location.href = 'index.html', 1000);
     }
 
     // Enter key support

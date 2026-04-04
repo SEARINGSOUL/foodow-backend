@@ -23,7 +23,11 @@ app.use(express.static('.'));
 // ===== DB CONNECTION =====
 mongoose.connect(MONGO_URI)
   .then(() => console.log('✅ MongoDB connected'))
-  .catch(err => console.log('⚠️  MongoDB not connected (running in demo mode):', err.message));
+  .catch(err => {
+    console.error('❌ MongoDB connection failed:', err.message);
+    console.error('   Make sure MongoDB is running and MONGO_URI is correct in .env');
+    process.exit(1); // Exit — auth cannot work without a real database
+  });
 
 // ===== SCHEMAS =====
 const UserSchema = new mongoose.Schema({
@@ -94,13 +98,16 @@ app.post('/api/auth/login', async (req, res) => {
     if (!email || !password)
       return res.status(400).json({ message: 'Email and password are required.' });
 
-    const user = await User.findOne({ email });
-    if (!user)
-      return res.status(401).json({ message: 'No account found with this email.' });
+    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    // Generic error — never reveal whether email or password is the culprit
+    if (!user) {
+      return res.status(401).json({ message: 'Email or password is incorrect. Please try again.' });
+    }
 
     const match = await bcrypt.compare(password, user.password);
-    if (!match)
-      return res.status(401).json({ message: 'Incorrect password.' });
+    if (!match) {
+      return res.status(401).json({ message: 'Email or password is incorrect. Please try again.' });
+    }
 
     const token = jwt.sign({ userId: user._id, email: user.email, name: user.name }, JWT_SECRET, { expiresIn: '7d' });
     res.json({ message: 'Login successful!', token, user: { name: user.name, email: user.email } });
